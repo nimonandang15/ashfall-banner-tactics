@@ -635,10 +635,11 @@ export function resolveAbility(state, unit, abilityId, target) {
     healUnit(state, target, amount, `${unit.name} mends`);
     gainXp(state, unit, 14);
     sfx.heal();
-  } else if (ability.kind === 'buff' && abilityId === 'shieldWall') {
+  } else if (ability.kind === 'buff' &&
+      (abilityId === 'shieldWall' || abilityId === 'bulwarkStance')) {
     for (const ally of living(state, friends)) {
       if (dist(unit, ally) <= 1) {
-        ally.shield += 8;
+        ally.shield += abilityId === 'shieldWall' ? 8 : 6;
         ally.statuses.shield = 2;
         floater(state, ally.x, ally.y - 0.8, '+8 ward', '#6ec1ff');
       }
@@ -962,6 +963,20 @@ export function aiTakeTurn(state) {
             const value = expectedDamage(state, ghost, hero, ability) + safety - 1;
             consider(value, { moveTo: entry, abilityId, target: hero });
           }
+        }
+      } else if (ability.kind === 'heal') {
+        for (const ally of living(state, 'enemy')) {
+          const d = Math.abs(ally.x - entry.x) + Math.abs(ally.y - entry.y);
+          if (d <= ability.range[1] && ally.hp < ally.maxHp * 0.7) {
+            const value = (ally.maxHp - ally.hp) * 0.8 + safety;
+            consider(value, { moveTo: entry, abilityId, target: ally });
+          }
+        }
+      } else if (ability.target === 'self' && ability.kind === 'buff') {
+        const neighbours = living(state, 'enemy')
+          .filter((ally) => Math.abs(ally.x - entry.x) + Math.abs(ally.y - entry.y) <= 1).length;
+        if (unit.hp < unit.maxHp * 0.75 || neighbours >= 2) {
+          consider(6 + neighbours * 3 + safety, { moveTo: entry, abilityId, target: unit });
         }
       }
     }

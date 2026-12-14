@@ -1,4 +1,4 @@
-// data.js — every static table ASHFALL BANNER plays by: terrain, the twelve
+// data.js — every static table ASHFALL BANNER plays by: terrain, the thirteen
 // unit types with their twenty-four abilities, relics, shop goods and lore.
 // The engine reads these tables; nothing here knows about the canvas.
 
@@ -91,10 +91,28 @@ export const ABILITIES = {
   throneFall: { name: 'Thronefall', icon: 'THR', kind: 'area', range: [1, 4], cooldown: 4,
     power: 1.2, radius: 1, square: true, status: 'burn', statusTurns: 2, target: 'tile',
     text: 'The Regent calls the roof of the world down.' },
+  ashenGrasp: { name: 'Ashen Grasp', icon: 'GRP', kind: 'debuff', range: [1, 1], cooldown: 3,
+    power: 0.6, status: 'root', statusTurns: 1, target: 'enemy',
+    text: 'Hands of packed ash close around your ankles.' },
+  savageLeap: { name: 'Savage Leap', icon: 'LEP', kind: 'dash', range: [2, 4], cooldown: 3,
+    power: 1.25, target: 'enemy',
+    text: 'The hound crosses the ash in one burning bound.' },
+  suppressingFire: { name: 'Suppressing Fire', icon: 'SUP', kind: 'area', range: [2, 4],
+    cooldown: 4, power: 0.6, radius: 1, target: 'tile',
+    text: 'A cross of quarrels keeps every head down.' },
+  cinderMend: { name: 'Cinder Mend', icon: 'CMN', kind: 'heal', range: [0, 2], cooldown: 2,
+    power: 1.1, target: 'ally',
+    text: 'The acolyte cauterizes a courtier back to duty.' },
+  bulwarkStance: { name: 'Bulwark Stance', icon: 'BLW', kind: 'buff', range: [0, 0],
+    cooldown: 4, power: 0, radius: 1, target: 'self',
+    text: 'The guard plants its shield: wards for itself and neighbours.' },
+  graveChill: { name: 'Grave Chill', icon: 'CHL', kind: 'debuff', range: [1, 4], cooldown: 3,
+    power: 0.7, status: 'poison', statusTurns: 2, target: 'enemy',
+    text: 'Cold from the drowned bells, settling in the lungs.' },
 };
 
-// The twelve unit types: six banner-company classes the player commands and
-// six Cinder Court kinds, two of them bosses. Colors drive the silhouettes.
+// The thirteen unit types: six banner-company classes the player commands
+// and seven Cinder Court kinds, two of them bosses. Colors drive silhouettes.
 export const CLASSES = {
   banneret: { name: 'Banneret', side: 'hero', hp: 34, move: 4, range: [1, 1], atk: 9,
     def: 5, speed: 6, crit: 5, color: '#e8b34b', cloak: '#8a2f23', glyph: 'BN',
@@ -122,27 +140,27 @@ export const CLASSES = {
     lore: 'Hammers wards into steel and steel into arguments.' },
   thrall: { name: 'Cinder Thrall', side: 'enemy', hp: 26, move: 4, range: [1, 1], atk: 9,
     def: 3, speed: 6, crit: 5, color: '#9b5de5', cloak: '#2b2135', glyph: 'TH',
-    abilities: ['cinderBite'],
+    abilities: ['cinderBite', 'ashenGrasp'],
     lore: 'A valley farmer, still holding a burned scythe.' },
   hound: { name: 'Ash Hound', side: 'enemy', hp: 20, move: 7, range: [1, 1], atk: 8,
     def: 1, speed: 12, crit: 15, color: '#ef476f', cloak: '#3d1220', glyph: 'HD',
-    abilities: ['cinderBite'],
+    abilities: ['cinderBite', 'savageLeap'],
     lore: 'It hunts by the smell of unburned things.' },
   crossbow: { name: 'Court Crossbow', side: 'enemy', hp: 22, move: 4, range: [2, 4], atk: 9,
     def: 2, speed: 7, crit: 10, color: '#c77dff', cloak: '#241432', glyph: 'XB',
-    abilities: ['courtBolt'],
+    abilities: ['courtBolt', 'suppressingFire'],
     lore: 'The court pays by the quarrel, not the hour.' },
   acolyte: { name: 'Pyre Acolyte', side: 'enemy', hp: 21, move: 4, range: [1, 3], atk: 11,
     def: 1, speed: 8, crit: 8, color: '#ff9e00', cloak: '#3a1c00', glyph: 'AC',
-    abilities: ['ashNova'],
+    abilities: ['ashNova', 'cinderMend'],
     lore: 'Keeps the court fires fed and its secrets warm.' },
   guard: { name: 'Obsidian Guard', side: 'enemy', hp: 40, move: 3, range: [1, 1], atk: 11,
     def: 7, speed: 4, crit: 5, color: '#6c757d', cloak: '#14181d', glyph: 'OG',
-    abilities: ['dreadRoar'],
+    abilities: ['dreadRoar', 'bulwarkStance'],
     lore: 'Armor fused to the man inside it, years ago.' },
   vael: { name: 'Sister Vael', side: 'enemy', boss: true, hp: 52, move: 5, range: [1, 3],
     atk: 13, def: 4, speed: 10, crit: 12, color: '#e0aaff', cloak: '#10002b', glyph: 'VA',
-    abilities: ['vaelHex', 'ashNova'],
+    abilities: ['vaelHex', 'ashNova', 'graveChill'],
     lore: 'Keeper of the aqueduct, mother of the ash rain.' },
   regent: { name: 'The Ashen Regent', side: 'enemy', boss: true, hp: 76, move: 4,
     range: [1, 2], atk: 15, def: 6, speed: 9, crit: 10, color: '#ffd60a',

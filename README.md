@@ -15,8 +15,8 @@ chapel, until the banner stands on the Throne of Cinders itself.
 - **5 hand-laid campaign maps** — Ember Ford, Salt Chapel, The Broken Aqueduct,
   Glasswood, Throne of Cinders — each 12×8 with its own objective: rout the
   enemy, seize the gold point, or fell the boss.
-- **12 unit types** — 6 hero classes (Banneret, Ash Archer, Pyre Mage, Grove
-  Warden, Lance Rider, Rune Smith) and 6 Cinder Court kinds, including 2
+- **13 unit types** — 6 hero classes (Banneret, Ash Archer, Pyre Mage, Grove
+  Warden, Lance Rider, Rune Smith) and 7 Cinder Court kinds, including 2
   bosses with enrage phases (Sister Vael, the Ashen Regent).
 - **24 abilities** with cooldowns: Shield Wall, Rally, Ash Volley, Pinning
   Shot, Pyre Fireball, Ember Brand, Grove Mend, Root Snare, Lance Charge,
@@ -86,7 +86,7 @@ and forecast open), `ability` (fireball aimed at the enraged Regent), and
 ## Structure
 
 - `game/index.html` — the page; loads `game/src/main.js` as a module.
-- `game/src/data.js` — terrain, the 12 unit types, 24 abilities, relics, shop.
+- `game/src/data.js` — terrain, the 13 unit types, 24 abilities, relics, shop.
 - `game/src/maps.js` — the five hand-laid valleys and their objectives.
 - `game/src/engine.js` — rules: initiative, movement, forecasts, abilities,
   status effects, enemy AI, XP, relics, shop, save/load.

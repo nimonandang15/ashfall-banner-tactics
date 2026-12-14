@@ -1120,7 +1120,7 @@ function drawTitle(ctx, state) {
   LORE.intro.forEach((line, i) => {
     text(ctx, line, cx, 254 + i * 26, 16.5, '#d8c9a3', 'center', 500);
   });
-  text(ctx, '5 maps · 12 unit types · 24 abilities · 12 relics · initiative turns · damage forecasts',
+  text(ctx, '5 maps · 13 unit types · 24 abilities · 12 relics · initiative turns · damage forecasts',
     cx, 346, 16, '#a8dadc', 'center', 700);
   text(ctx, 'Choose difficulty', cx, 388, 16, '#e8b34b', 'center', 800);
   DIFFICULTIES.forEach((diff, i) => {
@@ -1339,7 +1339,7 @@ function drawCoverPlate(ctx, state) {
   panel(ctx, x, y, 560, 158, 'rgba(20,14,24,0.88)');
   text(ctx, LORE.title, x + 28, y + 48, 52, '#ffd166', 'left', 900);
   text(ctx, LORE.subtitle, x + 30, y + 88, 17.5, '#f6ead2', 'left', 600);
-  text(ctx, '5 maps · 12 unit types · 24 abilities · relic drafts · forecasts',
+  text(ctx, '5 maps · 13 unit types · 24 abilities · relic drafts · forecasts',
     x + 30, y + 116, 16, '#a8dadc', 'left', 700);
   text(ctx, 'Blue = move · Red = attack range · strip = turn order',
     x + 30, y + 140, 15, '#d8c9a3', 'left', 600);
